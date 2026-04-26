@@ -1,0 +1,15 @@
+{
+  "dataPath": "./data",
+  "rulesPath": "./rules",
+  "outputPath": "./output",
+  "logsPath": "./logs",
+  "defaultDataPath": "./data",
+  "server": {
+    "port": 3000,
+    "host": "0.0.0.0"
+  },
+  "notification": {
+    "enabled": false
+  },
+  "debug": false
+}

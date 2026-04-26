@@ -1,0 +1,60 @@
+{
+  "name": "输血安全规则集",
+  "version": "1.0.0",
+  "description": "包含输血安全规则",
+  "rules": [
+    {
+      "ruleId": "RULE-805",
+      "name": "24小时用血量上限",
+      "description": "核查患者24小时内累计用血量是否超过上限",
+      "version": "1.0.0",
+      "conditions": [
+        {
+          "field": "context.usage24h",
+          "operator": "greater_than",
+          "value": 4,
+          "description": "24小时累计用血量大于4单位"
+        },
+        {
+          "field": "request.bloodProductType",
+          "operator": "in",
+          "value": [
+            "红细胞",
+            "全血"
+          ],
+          "description": "血品类型为红细胞或全血"
+        }
+      ],
+      "conditionLogic": "AND",
+      "action": {
+        "blockMessage": "患者24小时内累计用血量已超过4单位上限，继续输血需评估病情必要性",
+        "suggestedAction": "请评估患者病情是否需要继续输血；若需继续输血，请申请扩大用血量审批，并附详细临床用血依据",
+        "severity": "warning",
+        "logLevel": "warn",
+        "shouldBlock": false,
+        "reference": "《临床输血技术规范》第二章第十七条"
+      },
+      "bloodProductCondition": {
+        "bloodProductTypes": [
+          "红细胞",
+          "全血"
+        ]
+      },
+      "urgencyCondition": {
+        "urgencyLevels": [
+          "常规",
+          "急诊",
+          "危重"
+        ],
+        "allowOverride": true
+      },
+      "enabled": true,
+      "category": "剂量管理",
+      "tags": [],
+      "createdAt": "2026-04-22T07:09:51.526Z",
+      "updatedAt": "2026-04-22T07:09:51.527Z",
+      "author": "用户创建"
+    }
+  ],
+  "updatedAt": "2026-04-22T07:09:51.527Z"
+}

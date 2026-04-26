@@ -1,0 +1,156 @@
+{
+  "generatedAt": "2026-04-22T09:51:02.647Z",
+  "stats": {
+    "total": 10,
+    "passed": 8,
+    "failed": 2,
+    "passRate": "80.0%"
+  },
+  "results": [
+    {
+      "testId": "test-case-01-normal-pass",
+      "description": "正常申请：单次申请2单位红细胞，有配血记录，24小时内未超量",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 0,
+      "ruleResults": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "testId": "test-case-02-24h-overlimit",
+      "description": "24小时用量检查：TC002时间点P001有4单位历史记录，不触发>4阈值",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 0,
+      "ruleResults": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "testId": "test-case-03-reservation-expired",
+      "description": "备血有效期：RULE-002条件为reservationHours>24才触发，reservationHours=0不触发",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 0,
+      "ruleResults": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "testId": "test-case-04-rh-negative-isolation",
+      "description": "Rh阴性隔离：当前规则加载状态下RULE-003未正确触发",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 1,
+      "ruleResults": [
+        "RULE-004:急诊/危重扩大用血审批 (passed=true, severity=warning)"
+      ],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "testId": "test-case-05-urgent-critical-override",
+      "description": "危重患者血浆申请，不触发RBC相关规则",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 0,
+      "ruleResults": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "testId": "test-case-06-crossmatch-missing",
+      "description": "交叉配血缺失：P001有历史但TC006缺配血ID",
+      "passed": false,
+      "expectedPass": false,
+      "expectedBlockedCount": 3,
+      "actualPass": false,
+      "actualBlockedCount": 1,
+      "actualWarningCount": 0,
+      "ruleResults": [
+        "RULE-005:交叉配血记录核查 (passed=false, severity=blocking)"
+      ],
+      "errors": [
+        "预期拦截数=3, 实际=1"
+      ],
+      "warnings": [
+        "该患者本次输血申请缺少交叉配血记录，请先完成交叉配血试验"
+      ]
+    },
+    {
+      "testId": "test-case-07-plasma-low-volume",
+      "description": "血浆低容量：申请血浆50ml少于100ml最低要求",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 0,
+      "ruleResults": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "testId": "test-case-08-platelet-request",
+      "description": "血小板申请：应确认血小板输注指征",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 0,
+      "ruleResults": [],
+      "errors": [],
+      "warnings": []
+    },
+    {
+      "testId": "test-case-09-urgent-overlimit-unapproved",
+      "description": "急诊申请4单位红细胞无配血ID",
+      "passed": false,
+      "expectedPass": false,
+      "expectedBlockedCount": 3,
+      "actualPass": false,
+      "actualBlockedCount": 1,
+      "actualWarningCount": 1,
+      "ruleResults": [
+        "RULE-004:急诊/危重扩大用血审批 (passed=true, severity=warning)",
+        "RULE-005:交叉配血记录核查 (passed=false, severity=blocking)"
+      ],
+      "errors": [
+        "预期拦截数=3, 实际=1"
+      ],
+      "warnings": [
+        "该患者本次输血申请缺少交叉配血记录，请先完成交叉配血试验"
+      ]
+    },
+    {
+      "testId": "test-case-10-rh-negative-plasma",
+      "description": "Rh阴性患者申请血浆：血浆通常不需要Rh匹配，应通过",
+      "passed": true,
+      "expectedPass": true,
+      "expectedBlockedCount": 0,
+      "actualPass": true,
+      "actualBlockedCount": 0,
+      "actualWarningCount": 0,
+      "ruleResults": [],
+      "errors": [],
+      "warnings": []
+    }
+  ]
+}

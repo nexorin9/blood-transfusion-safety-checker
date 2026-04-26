@@ -1,0 +1,45 @@
+{
+  "name": "blood-transfusion-safety-checker",
+  "version": "1.0.0",
+  "description": "输血安全规则核查系统 - 读取输血申请单+患者档案+历史用血记录，用确定性规则引擎核查安全规则",
+  "main": "dist/index.js",
+  "bin": {
+    "transfusion-check": "bin/cli.js"
+  },
+  "scripts": {
+    "build": "tsc",
+    "start": "node bin/cli.js",
+    "dev": "ts-node src/cli/main.ts",
+    "test": "ts-node src/tools/testRunner.ts",
+    "test:report": "ts-node src/tools/testRunner.ts",
+    "validate-rules": "ts-node src/tools/ruleValidator.ts",
+    "server": "node bin/server.js",
+    "server:dev": "ts-node src/server/apiServer.ts"
+  },
+  "keywords": [
+    "blood-transfusion",
+    "safety-check",
+    "hospital",
+    "medical",
+    "rule-engine"
+  ],
+  "author": "",
+  "license": "MIT",
+  "dependencies": {
+    "chalk": "^4.1.2",
+    "commander": "^11.1.0",
+    "glob": "^10.3.10",
+    "inquirer": "^9.3.8",
+    "mkdirp": "^2.1.6"
+  },
+  "devDependencies": {
+    "@types/inquirer": "^9.0.9",
+    "@types/mkdirp": "^2.0.0",
+    "@types/node": "^20.10.0",
+    "ts-node": "^10.9.2",
+    "typescript": "^5.3.3"
+  },
+  "engines": {
+    "node": ">=14.0.0"
+  }
+}
